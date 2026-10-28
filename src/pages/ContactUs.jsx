@@ -285,6 +285,21 @@ export default function ContactUs() {
           message: form.message.trim(),
         }),
       });
+
+      // Handle rate limiting: HTTP 429
+      if (res.status === 429) {
+        const data = await res.json().catch(() => ({}));
+
+        setResult({
+          ok: false,
+          text:
+            data.error ||
+            "Too many messages. Please wait before sending another message.",
+        });
+
+        return;
+      }
+
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setForm({ name: "", email: "", message: "" });
       setResult({
