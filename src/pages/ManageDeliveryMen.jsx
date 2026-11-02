@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import TopBar from "./TopBar";
-import SideBar from "./SideBar";
+import TopBar from "./TopBar.jsx";
+import SideBar from "./SideBar.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 
 const API_BASE = "http://localhost:8080";
@@ -42,7 +42,7 @@ const initials = (name) =>
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50];
 
-export default function ManagePage() {
+export default function ManageDeliveryMen() {
   const navigate = useNavigate();
 
   const { darkMode, setDarkMode } = useTheme();

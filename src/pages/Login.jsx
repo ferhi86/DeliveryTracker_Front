@@ -34,13 +34,23 @@ export default function Login() {
       });
 
       const text = await res.text();
-      if (!res.ok) throw new Error("Login failed");
+
+      if (!res.ok) {
+        // show the backend's message (wrong password, inactive account...)
+        let msg = "Login failed";
+        try {
+          msg = JSON.parse(text).error || msg;
+        } catch {
+          /* keep the default message */
+        }
+        throw new Error(msg);
+      }
 
       let token;
       let userData = {};
 
       try {
-        // JSON response like { token: "...", id: 1, username: "..." }
+        // JSON response like { token: "...", role: "ADMIN" }
         const { token: t, ...rest } = JSON.parse(text);
         token = t;
         userData = rest;
@@ -54,9 +64,13 @@ export default function Login() {
       userData.username =
         userData.username || getUsernameFromToken(token) || form.username;
 
+      const role = userData.role || "MANAGER"; // "ADMIN" or "MANAGER"
+
       localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(userData)); // e.g. {"username":"chawki"}
-      navigate("/dashboard");
+      localStorage.setItem("role", role);
+      localStorage.setItem("user", JSON.stringify(userData)); // e.g. {"username":"ferhi","role":"ADMIN"}
+
+      navigate(role === "ADMIN" ? "/admin" : "/dashboard", { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -517,16 +531,13 @@ export default function Login() {
           {/* Footer links */}
 
           <div className="mt-6 flex flex-col items-center gap-3">
-            <button className="text-xs text-[#8FA3B1] hover:text-[#0B1929] transition underline underline-offset-2">
-              Forgot password?
-            </button>
-            <p className="text-xs text-[#8FA3B1]">
-              Need an account?{" "}
+            <p className="text-xs text-[#8FA3B1] hover:text-[#0B1929] transition underline underline-offset-2">
+              Need help or info or register ?{"       "}
               <Link
-                to="/register"
-                className="text-[#0B1929] font-medium hover:text-[#F5A623] transition"
+                to="/help"
+                className="text-[#F5A623] font-semibold hover:underline"
               >
-                Register
+                Contact us
               </Link>
             </p>
           </div>

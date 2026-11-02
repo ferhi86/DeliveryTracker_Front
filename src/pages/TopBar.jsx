@@ -46,6 +46,7 @@ function TopBar({ panelBg, border }) {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("role");
     setMenuOpen(false);
     navigate("/login", { replace: true });
   };
