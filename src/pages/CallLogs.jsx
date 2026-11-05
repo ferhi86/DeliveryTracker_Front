@@ -4,7 +4,7 @@ import TopBar from "./TopBar.jsx";
 import SideBar from "./SideBar.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 
-const API_BASE = "http://localhost:8080";
+const API_BASE = import.meta.env.VITE_API_BASE;
 const PAGE_SIZE = 10; // call logs per tab
 
 // ── Call type visual config ──────────────────────────────────────────────

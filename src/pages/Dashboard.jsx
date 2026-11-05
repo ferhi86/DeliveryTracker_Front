@@ -17,7 +17,7 @@ import L from "leaflet";
 delete L.Icon.Default.prototype._getIconUrl;
 
 // ── API base URL ──────────────────────────────────────────────────────────────
-const API_BASE = "http://localhost:8080";
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 // ── Reverse geocode: coordinates → place name (Nominatim, free, no key) ──────
 const geocodeCache = new Map();

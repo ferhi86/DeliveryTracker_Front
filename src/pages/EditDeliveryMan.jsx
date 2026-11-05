@@ -4,7 +4,7 @@ import TopBar from "./TopBar";
 import SideBar from "./SideBar";
 import { useTheme } from "../context/ThemeContext.jsx";
 
-const API_BASE = "http://localhost:8080";
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 const VEHICLE_TYPES = [
   {
