@@ -13,7 +13,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import emblem from "../assets/icons/emblem.svg";
-const API_BASE = import.meta.env.VITE_API_BASE;
+const API_BASE = import.meta.env.VITE_API_URL;
 
 // ── Call type visual config (same palette as CallLogsPage) ───────────────────
 const CALL_TYPES = {

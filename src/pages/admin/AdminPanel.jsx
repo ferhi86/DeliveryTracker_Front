@@ -5,7 +5,7 @@ import { useTheme } from "../../context/ThemeContext";
 import logo from "../../assets/icons/compact-on-dark.svg"; // adjust the paths to your folders
 
 // Backend base URL: set VITE_API_URL in .env for production
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const API_BASE = import.meta.env.VITE_API_URL;
 const ACCOUNTS = "/api/admin/accounts";
 
 const NAVY = "#0B1929";
