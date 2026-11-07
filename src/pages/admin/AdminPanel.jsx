@@ -6,7 +6,7 @@ import logo from "../../assets/icons/compact-on-dark.svg"; // adjust the paths t
 
 // Backend base URL: set VITE_API_URL in .env for production
 const API_BASE = import.meta.env.VITE_API_URL;
-const ACCOUNTS = "/api/admin/accounts";
+const ACCOUNTS = `${API_BASE}/admin/accounts`;
 
 const NAVY = "#0B1929";
 const AMBER = "#F5A623";
@@ -17,7 +17,7 @@ const AMBER = "#F5A623";
 
 async function api(path = "", options = {}) {
   const token = localStorage.getItem("token");
-  const res = await fetch(`${API_BASE}${ACCOUNTS}${path}`, {
+  const res = await fetch(`${ACCOUNTS}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
