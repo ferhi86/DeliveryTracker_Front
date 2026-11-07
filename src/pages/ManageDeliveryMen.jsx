@@ -79,7 +79,7 @@ export default function ManageDeliveryMen() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API_BASE}/api/delivery-men`, { headers });
+      const res = await fetch(`${API_BASE}/delivery-men`, { headers });
       if (res.status === 401 || res.status === 403) {
         navigate("/login");
         return;
@@ -126,7 +126,7 @@ export default function ManageDeliveryMen() {
     setDeleting(true);
     try {
       const res = await fetch(
-        `${API_BASE}/api/delivery-men/${confirmDelete.id}`,
+        `${API_BASE}/delivery-men/${confirmDelete.id}`,
         {
           method: "DELETE",
           headers,

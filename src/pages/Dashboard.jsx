@@ -147,7 +147,7 @@ export default function Dashboard() {
       setError("");
       try {
         // Step 1 — get all delivery men
-        const dmRes = await fetch(`${API_BASE}/api/delivery-men`, { headers });
+        const dmRes = await fetch(`${API_BASE}/delivery-men`, { headers });
         if (!dmRes.ok) {
           if (dmRes.status === 401 || dmRes.status === 403) {
             navigate("/login");
@@ -163,7 +163,7 @@ export default function Dashboard() {
           dmList.map(async (dm, index) => {
             try {
               const locRes = await fetch(
-                `${API_BASE}/api/delivery-men/${encodeURIComponent(dm.phoneNumber)}/location/latest`,
+                `${API_BASE}/delivery-men/${encodeURIComponent(dm.phoneNumber)}/location/latest`,
                 { headers },
               );
               if (locRes.ok) {

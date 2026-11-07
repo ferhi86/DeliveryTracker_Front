@@ -170,7 +170,7 @@ export default function Report() {
       navigate("/login");
       return;
     }
-    fetch(`${API_BASE}/api/delivery-men`, { headers })
+    fetch(`${API_BASE}/delivery-men`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -191,8 +191,8 @@ export default function Report() {
     const phone = encodeURIComponent(selectedDM.phoneNumber);
     const url =
       reportType === "CALLS"
-        ? `${API_BASE}/api/delivery-men/${phone}/call-logs`
-        : `${API_BASE}/api/delivery-men/${phone}/locations`;
+        ? `${API_BASE}/delivery-men/${phone}/call-logs`
+        : `${API_BASE}/delivery-men/${phone}/locations`;
 
     setLoadingData(true);
     setError("");

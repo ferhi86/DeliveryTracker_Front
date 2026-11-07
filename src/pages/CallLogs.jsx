@@ -108,7 +108,7 @@ export default function CallLogs() {
       return;
     }
     setLoadingDM(true);
-    fetch(`${API_BASE}/api/delivery-men/${id}`, { headers })
+    fetch(`${API_BASE}/delivery-men/${id}`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -128,7 +128,7 @@ export default function CallLogs() {
     if (!deliveryMan?.phoneNumber) return;
     setLoadingCalls(true);
     fetch(
-      `${API_BASE}/api/delivery-men/${encodeURIComponent(deliveryMan.phoneNumber)}/call-logs`,
+      `${API_BASE}/delivery-men/${encodeURIComponent(deliveryMan.phoneNumber)}/call-logs`,
       {
         headers,
       },

@@ -156,7 +156,7 @@ export default function Trip() {
       return;
     }
     setLoadingDM(true);
-    fetch(`${API_BASE}/api/delivery-men/${id}`, { headers })
+    fetch(`${API_BASE}/delivery-men/${id}`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -176,7 +176,7 @@ export default function Trip() {
     if (!deliveryMan?.phoneNumber) return;
     setLoadingLocations(true);
     fetch(
-      `${API_BASE}/api/delivery-men/${encodeURIComponent(deliveryMan.phoneNumber)}/locations`,
+      `${API_BASE}/delivery-men/${encodeURIComponent(deliveryMan.phoneNumber)}/locations`,
       {
         headers,
       },

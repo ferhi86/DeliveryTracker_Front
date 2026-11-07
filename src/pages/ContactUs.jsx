@@ -23,7 +23,7 @@ const CONTACTS = [
   },
 ];
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/contact`;
+const API_URL = `${import.meta.env.VITE_API_URL}/contact`;
 const MAX_MESSAGE = 2000;
 
 // ── Illustration (original SVG: commercial + technical service agents) ──────

@@ -86,7 +86,7 @@ export default function AddDeliveryMan() {
       navigate("/login");
       return;
     }
-    fetch(`${API_BASE}/api/governorates`, { headers })
+    fetch(`${API_BASE}/governorates`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -109,7 +109,7 @@ export default function AddDeliveryMan() {
     }
     setLoadingDeleg(true);
     setSelectedDelegationIds([]); // reset picks when governorate changes
-    fetch(`${API_BASE}/api/delegations?governorateId=${form.governorateId}`, {
+    fetch(`${API_BASE}/delegations?governorateId=${form.governorateId}`, {
       headers,
     })
       .then((r) => r.json())
@@ -165,7 +165,7 @@ export default function AddDeliveryMan() {
         delegations: selectedDelegationIds.map((id) => ({ id: Number(id) })),
       };
 
-      const res = await fetch(`${API_BASE}/api/delivery-men/register`, {
+      const res = await fetch(`${API_BASE}/delivery-men/register`, {
         method: "POST",
         headers,
         body: JSON.stringify(payload),

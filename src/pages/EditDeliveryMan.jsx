@@ -95,7 +95,7 @@ export default function EditDeliveryMan() {
       navigate("/login");
       return;
     }
-    fetch(`${API_BASE}/api/governorates`, { headers })
+    fetch(`${API_BASE}/governorates`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -113,7 +113,7 @@ export default function EditDeliveryMan() {
     if (!token) return;
     setLoadingRecord(true);
     setLoadError("");
-    fetch(`${API_BASE}/api/delivery-men/${id}`, { headers })
+    fetch(`${API_BASE}/delivery-men/${id}`, { headers })
       .then((r) => {
         if (r.status === 401 || r.status === 403) {
           navigate("/login");
@@ -155,7 +155,7 @@ export default function EditDeliveryMan() {
     if (!initialLoadRef.current) {
       setSelectedDelegationIds([]);
     }
-    fetch(`${API_BASE}/api/delegations?governorateId=${form.governorateId}`, {
+    fetch(`${API_BASE}/delegations?governorateId=${form.governorateId}`, {
       headers,
     })
       .then((r) => r.json())
@@ -214,7 +214,7 @@ export default function EditDeliveryMan() {
         delegations: selectedDelegationIds.map((did) => ({ id: Number(did) })),
       };
 
-      const res = await fetch(`${API_BASE}/api/delivery-men/${id}`, {
+      const res = await fetch(`${API_BASE}/delivery-men/${id}`, {
         method: "PUT",
         headers,
         body: JSON.stringify(payload),
